@@ -1,6 +1,6 @@
 import * as jwt from 'jsonwebtoken';
 import * as supertest from 'supertest';
-import { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
+import type { DataSourceOptions } from 'typeorm';
 import * as express from 'express';
 import * as dotenv from 'dotenv';
 import * as path from 'node:path';
@@ -27,7 +27,7 @@ dotenv.config({
 });
 export const TestEncryptionKey = 'fake-encryption-key';
 
-export const TestTypeOrmConfig: PostgresConnectionOptions = {
+export const TestTypeOrmConfig: DataSourceOptions = {
   type: 'postgres',
   host: 'localhost',
   port: 5432,

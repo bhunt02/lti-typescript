@@ -13,10 +13,16 @@ import { DynamicRegistrationService } from './services/dynamic_registration';
 
 import { Server as HttpServer } from 'http';
 import { Server as HttpsServer } from 'https';
-import * as Url from 'fast-url-parser';
+import * as Url from 'node:url';
 import * as jwt from 'jsonwebtoken';
 import * as crypto from 'crypto';
-import { CookieOptions, Express, NextFunction, Request as ExpressRequest, Response as ExpressResponse } from 'express';
+import {
+  CookieOptions,
+  Express,
+  NextFunction,
+  Request as ExpressRequest,
+  Response as ExpressResponse,
+} from 'express';
 import {
   AccessTokenType,
   AdditionalContext,
@@ -210,9 +216,7 @@ export class Provider {
     return this._DynamicRegistration;
   }
 
-  set DynamicRegistration(
-    dynamicRegistration: DynamicRegistrationService,
-  ) {
+  set DynamicRegistration(dynamicRegistration: DynamicRegistrationService) {
     this._DynamicRegistration = dynamicRegistration;
   }
 
@@ -359,7 +363,7 @@ export class Provider {
     req: ExpressRequest,
     res: ExpressResponse,
   ): Promise<void> {
-    const state = req.body.state;
+    const state = req.body?.state;
     if (state) {
       Debug.log(this, 'Deleting state cookie and Database entry');
       const savedState = await Database.findOne(StateModel, {
@@ -528,13 +532,13 @@ export class Provider {
 
         if (!ltik) {
           const idToken =
-            (req.body.id_token as string) ?? (req.query.id_token as string);
+            (req.body?.id_token as string) ?? (req.query.id_token as string);
           if (idToken) {
             // No ltik found but request contains an idtoken
             Debug.log(this, 'Received idtoken for validation');
 
             // Retrieves state
-            const state = req.body.state ?? req.params.state;
+            const state = req.body?.state ?? req.params.state;
 
             // Retrieving validation parameters from cookies
             Debug.log(this, 'Response state: ' + state);
@@ -778,16 +782,22 @@ export class Provider {
         if (user) {
           Debug.log(this, 'Valid session found');
           // Gets corresponding id token from database
-          const idTokenRes = await Database.findOne<IdTokenModel>(IdTokenModel, {
-            where: { iss: platformUrl, clientId, deploymentId, user },
-          });
+          const idTokenRes = await Database.findOne<IdTokenModel>(
+            IdTokenModel,
+            {
+              where: { iss: platformUrl, clientId, deploymentId, user },
+            },
+          );
           if (!idTokenRes) throw new Error('IDTOKEN_NOT_FOUND_DB');
           const idToken = JSON.parse(JSON.stringify(idTokenRes));
 
           // Gets correspondent context token from database
-          const contextToken = await Database.findOne<ContextTokenModel>(ContextTokenModel, {
-            where: { contextId, user },
-          });
+          const contextToken = await Database.findOne<ContextTokenModel>(
+            ContextTokenModel,
+            {
+              where: { contextId, user },
+            },
+          );
           if (!contextToken) throw new Error('CONTEXTTOKEN_NOT_FOUND_DB');
           idToken.platformContext = JSON.parse(JSON.stringify(contextToken));
 
@@ -830,7 +840,10 @@ export class Provider {
     this.app.use(sessionValidator);
 
     this.app.all(this.loginRoute, async (req, res) => {
-      const params: LtiAdvantageLoginParams = { ...req.query, ...req.body } as any;
+      const params: LtiAdvantageLoginParams = {
+        ...req.query,
+        ...req.body,
+      } as any;
       try {
         if (!params.iss || !params.login_hint || !params.target_link_uri)
           return res.status(400).send({
@@ -865,7 +878,11 @@ export class Provider {
               '?' + params.target_link_uri.split('?')[1],
             );
             // Check if state is unique
-            while (await Database.findOne<StateModel>(StateModel, { where: { state } })) {
+            while (
+              await Database.findOne<StateModel>(StateModel, {
+                where: { state },
+              })
+            ) {
               state = encodeURIComponent(
                 crypto.randomBytes(25).toString('hex'),
               );
@@ -1002,9 +1019,9 @@ export class Provider {
             `
     __  __________   ________  ______  ___________ __________  ________  ______
    / / /_  __/  _/  /_  __/\\ \\/ / __ \\/ ____/ ___// ____/ __ \\/  _/ __ \\/_  __/
-  / /   / /  / /_____/ /    \\  / /_/ / __/  \\__ \\/ /   / /_/ // // /_/ / / /   
- / /___/ / _/ /_____/ /     / / ____/ /___ ___/ / /___/ _, _// // ____/ / /    
-/_____/_/ /___/    /_/     /_/_/   /_____//____/\\____/_/ |_/___/_/     /_/                                                                 
+  / /   / /  / /_____/ /    \\  / /_/ / __/  \\__ \\/ /   / /_/ // // /_/ / / /
+ / /___/ / _/ /_____/ /     / / ____/ /___ ___/ / /___/ _, _// // ____/ / /
+/_____/_/ /___/    /_/     /_/_/   /_____//____/\\____/_/ |_/___/_/     /_/
 
           `,
             message,
@@ -1157,7 +1174,11 @@ export class Provider {
         kid = crypto.randomBytes(16).toString('hex');
 
         while (
-          (await Database.find<PlatformModel>(PlatformModel, { where: { kid } })).length > 0
+          (
+            await Database.find<PlatformModel>(PlatformModel, {
+              where: { kid },
+            })
+          ).length > 0
         ) {
           kid = crypto.randomBytes(16).toString('hex');
         }
@@ -1228,7 +1249,8 @@ export class Provider {
               : _platform.dynamicallyRegistered,
           registrationEndpoint:
             platform.registrationEndpoint || _platform.registrationEndpoint,
-          authorizationServer: platform.authorizationServer || _platform.authorizationServer,
+          authorizationServer:
+            platform.authorizationServer || _platform.authorizationServer,
         },
         {
           platformUrl: platform.platformUrl,
@@ -1263,7 +1285,9 @@ export class Provider {
    */
   async getPlatforms(url: string): Promise<Platform[]> {
     return (
-      await Database.find<PlatformModel>(PlatformModel, { where: { platformUrl: url } })
+      await Database.find<PlatformModel>(PlatformModel, {
+        where: { platformUrl: url },
+      })
     ).map((plat) => new Platform(plat));
   }
 
@@ -1317,19 +1341,19 @@ export class Provider {
       }
     });
 
-    let alteredUrlClientIdFlag = false;
-    if (platformInfo.platformUrl || platformInfo.clientId) {
-      if (
-        platformInfo.platformUrl !== oldURL ||
-        platformInfo.clientId !== oldClientId
-      )
-        alteredUrlClientIdFlag = true;
-    }
+    // TypeORM 1.x throws when a where condition contains undefined, so resolve
+    // the effective values by falling back to the current ones. This also fixes
+    // the "changed" check: providing only a new name must not look like a
+    // platformUrl/clientId change.
+    const newUrl = platformInfo.platformUrl ?? oldURL;
+    const newClientId = platformInfo.clientId ?? oldClientId;
+    const alteredUrlClientIdFlag =
+      newUrl !== oldURL || newClientId !== oldClientId;
 
     if (alteredUrlClientIdFlag) {
       if (
         await Database.findOne<PlatformModel>(PlatformModel, {
-          where: { platformUrl: update.platformUrl, clientId: update.clientId },
+          where: { platformUrl: newUrl, clientId: newClientId },
         })
       ) {
         throw new Error('URL_CLIENT_ID_COMBINATION_ALREADY_EXISTS');
@@ -1344,18 +1368,20 @@ export class Provider {
       if (alteredUrlClientIdFlag) {
         await Database.update<PlatformModel>(
           PublicKeyModel,
-          { platformUrl: update.platformUrl, clientId: update.clientId },
+          { platformUrl: newUrl, clientId: newClientId },
           { kid: platformId },
         );
         await Database.update<PlatformModel>(
           PrivateKeyModel,
-          { platformUrl: update.platformUrl, clientId: update.clientId },
+          { platformUrl: newUrl, clientId: newClientId },
           { kid: platformId },
         );
       }
 
       return new Platform(
-        await PlatformModel.findOne<PlatformModel>({ where: { kid: platformId } }),
+        await PlatformModel.findOne<PlatformModel>({
+          where: { kid: platformId },
+        }),
       );
     } catch (err) {
       if (alteredUrlClientIdFlag) {

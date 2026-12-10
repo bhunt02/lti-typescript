@@ -69,7 +69,7 @@ describe('GradeService', () => {
     );
 
     PlatformTestApp.setRoute(
-      '/lineitems/:id([0-9])/lineitem',
+      '/lineitems/:id/lineitem',
       (req, res) => {
         const id = parseInt(req.params.id);
         const item = lineItemsResponse[id];
@@ -248,7 +248,7 @@ describe('GradeService', () => {
   describe('Grades.updateLineItemById()', () => {
     it('Expected to return valid updated lineitem', async () => {
       PlatformTestApp.setRoute(
-        '/lineitems/:id([0-9])/lineitem',
+        '/lineitems/:id/lineitem',
         (req, res) => {
           const id = req.params.id;
           const item = lineItemsResponse[id];
@@ -328,7 +328,7 @@ describe('GradeService', () => {
   describe('Grades.deleteLineItemById()', () => {
     it('Expected to return valid updated lineitem', async () => {
       PlatformTestApp.setRoute(
-        '/lineitems/:id([0-9])/lineitem',
+        '/lineitems/:id/lineitem',
         (req, res) => {
           const id = req.params.id;
           const item = lineItemsResponse[id];
@@ -477,7 +477,7 @@ describe('GradeService', () => {
 
     it('Expected to return score', async () => {
       PlatformTestApp.setRoute(
-        '/lineitems/:id([0-9])/lineitem/scores',
+        '/lineitems/:id/lineitem/scores',
         (req, res) => {
           res
             .status(200)
@@ -518,7 +518,7 @@ describe('GradeService', () => {
 
     it('Expected to return score with calling user being score recipient if user not specified', async () => {
       PlatformTestApp.setRoute(
-        '/lineitems/:id([0-9])/lineitem/scores',
+        '/lineitems/:id/lineitem/scores',
         (req, res) => {
           res
             .status(200)
@@ -612,7 +612,7 @@ describe('GradeService', () => {
 
     it('Expected to return results array', async () => {
       PlatformTestApp.setRoute(
-        '/lineitems/:id([0-9])/lineitem/results',
+        '/lineitems/:id/lineitem/results',
         (_, res) => {
           res
             .status(200)

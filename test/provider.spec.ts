@@ -1,5 +1,15 @@
-import { setupTest, TestEncryptionKey, TestProviderOptions, TestTypeOrmConfig } from './testUtils';
-import { AuthTokenMethodEnum, DynamicRegistrationOptions, Platform, Provider } from 'index';
+import {
+  setupTest,
+  TestEncryptionKey,
+  TestProviderOptions,
+  TestTypeOrmConfig,
+} from './testUtils';
+import {
+  AuthTokenMethodEnum,
+  DynamicRegistrationOptions,
+  Platform,
+  Provider,
+} from 'index';
 
 describe('Provider', () => {
   const { getProvider } = setupTest();
@@ -110,9 +120,11 @@ describe('Provider', () => {
   });
 
   it('Provider.deploy expected to resolve true', async () => {
-    await expect(
-      provider.deploy({ silent: true, port: 3001 }),
-    ).resolves.toEqual(true);
+    // Port 0 lets the OS pick a free port so the test does not collide with
+    // other local dev servers (e.g. a Next.js dev server on 3001).
+    await expect(provider.deploy({ silent: true, port: 0 })).resolves.toEqual(
+      true,
+    );
   });
 
   it('Provider.registerPlatform expected to throw error when missing argument', async () => {

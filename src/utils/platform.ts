@@ -1,4 +1,10 @@
-import { AccessTokenType, AuthConfigType, AuthTokenMethodEnum, KeyObject, PlatformProperties } from './types';
+import {
+  AccessTokenType,
+  AuthConfigType,
+  AuthTokenMethodEnum,
+  KeyObject,
+  PlatformProperties,
+} from './types';
 import { PlatformModel } from '../entities/platform.entity';
 import { Database } from './database';
 import { PrivateKeyModel, PublicKeyModel } from '../entities/key.entity';

@@ -70,12 +70,23 @@ export class Server {
           credentials: true,
         }),
       );
-      this.app.options('*', cors());
+      // Express 5 / path-to-regexp v8 no longer accepts a bare '*' path.
+      this.app.options(/.*/, cors());
     }
     this.app.use(bodyParser.urlencoded({ extended: false }));
     this.app.use(bodyParser.json());
     this.app.use(bodyParser.raw());
     this.app.use(bodyParser.text());
+    // Express 5 and body-parser 2 leave req.body undefined when a request has
+    // no body. The provider reads req.body while validating sessions (for
+    // example clearStateCookie reads req.body.state), so default it to an
+    // object to avoid crashing on bodyless requests such as a GET.
+    this.app.use((req, _res, next) => {
+      if (req.body === undefined) {
+        req.body = {};
+      }
+      next();
+    });
     this.app.use(cookieParser(encryptionKey));
     this.app.use(async (req, res, next) => {
       // Creating Authorization schema LTIK-AUTH-V1
