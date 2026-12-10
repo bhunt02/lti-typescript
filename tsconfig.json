@@ -11,16 +11,13 @@
     "outDir": "dist",
     "incremental": true,
     "skipLibCheck": true,
-    "lib": ["ES2020","DOM"],
+    "lib": ["ES2020", "DOM"],
     "strictNullChecks": false,
     "inlineSources": true,
-    "paths": {
-      "fast-url-parser": ["src/types/fast-url-parser.d.ts"]
-    },
     // Set `sourceRoot` to  "/" to strip the build path prefix
     // from generated source code references.
-    "sourceRoot": "/"
+    "sourceRoot": "/",
   },
-  "include": ["src/**/*.ts","test/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": ["src/**/*.ts", "test/**/*.ts"],
+  "exclude": ["node_modules"],
 }

@@ -1,6 +1,10 @@
 import * as express from 'express';
 import { Provider, register } from '../src';
-import { TestEncryptionKey, TestProviderOptions, TestTypeOrmConfig } from './testUtils';
+import {
+  TestEncryptionKey,
+  TestProviderOptions,
+  TestTypeOrmConfig,
+} from './testUtils';
 import * as supertest from 'supertest';
 import TestAgent from 'supertest/lib/agent';
 

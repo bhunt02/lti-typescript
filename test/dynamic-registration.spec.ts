@@ -1,5 +1,11 @@
 import { PlatformTestApp, setupTest } from './testUtils';
-import { AuthConfigType, AuthTokenMethodEnum, Platform, PlatformModel, Provider } from 'index';
+import {
+  AuthConfigType,
+  AuthTokenMethodEnum,
+  Platform,
+  PlatformModel,
+  Provider,
+} from 'index';
 
 jest.setTimeout(20000);
 describe('DynamicRegistration Service', () => {

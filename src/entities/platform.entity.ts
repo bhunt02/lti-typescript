@@ -1,4 +1,12 @@
-import { BaseEntity, Column, Entity, OneToMany, OneToOne, PrimaryColumn, Unique } from 'typeorm';
+import {
+  BaseEntity,
+  Column,
+  Entity,
+  OneToMany,
+  OneToOne,
+  PrimaryColumn,
+  Unique,
+} from 'typeorm';
 import { AuthConfigType, AuthTokenMethodEnum } from '../utils/types';
 import { AccessTokenModel } from './access_token.entity';
 import { IdTokenModel } from './id_token.entity';

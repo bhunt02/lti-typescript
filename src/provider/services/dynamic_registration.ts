@@ -1,6 +1,6 @@
 /* Provider Dynamic Registration Service */
 import * as crypto from 'crypto';
-import * as Url from 'fast-url-parser';
+import * as Url from 'node:url';
 import { deepMergeObjects } from '../../utils/objects';
 import { Debug } from '../../utils/debug';
 import { Provider } from '../provider';

@@ -3,7 +3,14 @@
 import * as parseLink from 'parse-link-header';
 import { Debug } from '../../utils/debug';
 import { Provider } from '../provider';
-import { AccessTokenType, CreateLineItem, getLineItemOptions, IdToken, LineItem, ScoreType } from '../../utils/types';
+import {
+  AccessTokenType,
+  CreateLineItem,
+  getLineItemOptions,
+  IdToken,
+  LineItem,
+  ScoreType,
+} from '../../utils/types';
 
 export type LinkType = { url: string };
 export type ParsedLinkType = {

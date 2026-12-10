@@ -11,13 +11,10 @@
     "outDir": "dist",
     "incremental": true,
     "skipLibCheck": true,
-    "lib": ["ES2020","DOM"],
+    "lib": ["ES2020", "DOM"],
     "strictNullChecks": false,
     "inlineSources": true,
-    "paths": {
-      "fast-url-parser": ["src/types/fast-url-parser.d.ts"]
-    },
-    "sourceRoot": "/"
+    "sourceRoot": "/",
   },
   "include": ["src/index.ts"],
 }

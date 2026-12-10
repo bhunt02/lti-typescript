@@ -17,6 +17,14 @@ describe('Provider Integration Tests', () => {
     platform = getPlatform();
   });
 
+  describe('Provider session validation', () => {
+    it('handles a bodyless GET without an ltik cookie instead of crashing', async () => {
+      // Regression test: session validation used to read req.body.state
+      // directly, which crashed the process when a GET had no body.
+      await supertest().get('/bodyless-test-route').expect(401);
+    }, 10000);
+  });
+
   describe('Provider.loginRoute', () => {
     beforeEach(async () => {
       platform = getPlatform();
